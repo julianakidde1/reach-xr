@@ -10,6 +10,14 @@ namespace ClinicalXR.Reach
         public string id = "Target1"; // the name of the target the participant reaches for 
         public Vector3 targetLocalPosition = new Vector3(0.0f, 0.0f, 0.0f);
     }
+
+    public enum TrialPhase //the states a trial can be in
+    {
+        Idle,
+        HoldingHome,
+        Reaching,
+        SessionComplete //every trial is done
+    }
     
     public class ReachTrialManager : MonoBehaviour
     {
@@ -17,9 +25,7 @@ namespace ClinicalXR.Reach
         public List<TargetDefinition> targets = new List<TargetDefinition>();
         public bool startAutomatically = true; // so the session can begin automatically when you press play
 
-    };
-
-    
+    }
 
     
 
