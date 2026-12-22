@@ -21,8 +21,11 @@ namespace ClinicalXR.Reach
     
     public class ReachTrialManager : MonoBehaviour
     {
-        //trial properties (getters and setters aswell)
-        public TrialPhase CurrentPhase { get; private set; } = TrialPhase.Idle; 
+        public TrialPhase currentPhase;
+        public string currentTargetId; 
+
+        //trial properties (getters and setters )
+        public TrialPhase CurrentPhase { get; private set; } = TrialPhase.Idle; //setter is private to reach trial manager
         public string CurrentTargetId { get; private set; } = " ";
         
         //Protocal: for insepector (the rules/contract)
