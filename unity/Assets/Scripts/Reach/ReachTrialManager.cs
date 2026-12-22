@@ -18,6 +18,18 @@ namespace ClinicalXR.Reach
         Reaching,
         SessionComplete //every trial is done
     }
+
+    public struct TrialRecord //record trial events
+    {
+        int trialIndex; // trial no. (20 trials per session are recommended)
+        string targetId; //target name 
+        Vector3 homeLocal; //the home sphere's postion relative to the body reference point
+        Vector3 targetLocal; //the target sphere's postion relative to the body reference point
+        double targetOnsetTime; // the time the target appear (after the 1s home hold)
+        double homeExitTime; //The first frame after the target appears where the hand is outside the home sphere
+        double hitTime; //The frame the hand enters the target sphere.
+        bool success; //it is true if the patient manages to reach for the target on time
+    }
     
     public class ReachTrialManager : MonoBehaviour
     {
