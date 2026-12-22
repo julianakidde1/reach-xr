@@ -21,9 +21,15 @@ namespace ClinicalXR.Reach
     
     public class ReachTrialManager : MonoBehaviour
     {
-        [Header ("Protocol")] //for insepector (the rules/contract)
+        //trial properties (getters and setters aswell)
+        public TrialPhase CurrentPhase { get; private set; } = TrialPhase.Idle; 
+        public string CurrentTargetId { get; private set; } = " ";
+        
+        //Protocal: for insepector (the rules/contract)
         public List<TargetDefinition> targets = new List<TargetDefinition>();
         public bool startAutomatically = true; // so the session can begin automatically when you press play
+
+        
 
     }
 
