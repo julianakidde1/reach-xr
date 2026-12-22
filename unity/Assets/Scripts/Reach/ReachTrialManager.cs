@@ -1,5 +1,6 @@
 using UnityEngine; //Vector3
 using System; //for "serializable" & action
+using System.Collections.Generic; //for List
 
 namespace ClinicalXR.Reach
 {
@@ -12,8 +13,14 @@ namespace ClinicalXR.Reach
     
     public class ReachTrialManager : MonoBehaviour
     {
+        [Header ("Protocol")] //for insepector (the rules/contract)
+        public List<TargetDefinition> targets = new List<TargetDefinition>();
+        public bool startAutomatically = true; // so the session can begin automatically when you press play
 
-    }
+    };
+
+    
+
     
 
 } //namespace ClinicalXR.Reach 
