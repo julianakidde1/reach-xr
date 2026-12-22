@@ -33,10 +33,12 @@ namespace ClinicalXR.Reach
     
     public class ReachTrialManager : MonoBehaviour
     {
-        //---- private fields
+        //---- trial state private fields
         TrialRecord _currentTrial; // holds current trial record
         float _holdTimer; // counts how long the hand has stayed in home
         bool _leftHomeThisTrial; // remembers whether home-exit has already been recorded this trial, so it is recorded only once
+
+        readonly List<int>_targetOrder = new List<int>(); //readonly only means you can't replace this assignedlist with a new one
 
         //trial properties (getters and setters )
         public int TrialIndex { get; private set;} = -1; //it will increment to 0 when the trial count starts
