@@ -33,18 +33,21 @@ namespace ClinicalXR.Reach
     
     public class ReachTrialManager : MonoBehaviour
     {
-        public TrialPhase currentPhase;
-        public string currentTargetId; 
+        //---- private fields
+        TrialRecord _currentTrial; // holds current trial record
+        float _holdTimer; // counts how long the hand has stayed in home
+        bool _leftHomeThisTrial; // remembers whether home-exit has already been recorded this trial, so it is recorded only once
 
         //trial properties (getters and setters )
+        public int TrialIndex { get; private set;} = -1; //it will increment to 0 when the trial count starts
         public TrialPhase CurrentPhase { get; private set; } = TrialPhase.Idle; //setter is private to reach trial manager
         public string CurrentTargetId { get; private set; } = " ";
+        
+        
         
         //Protocal: for insepector (the rules/contract)
         public List<TargetDefinition> targets = new List<TargetDefinition>();
         public bool startAutomatically = true; // so the session can begin automatically when you press play
-
-        
 
     }
 
